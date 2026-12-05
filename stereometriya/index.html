@@ -23,7 +23,7 @@
 * { box-sizing: border-box; border-radius: 0; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--font); -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 calc(16px * .8)/1.5 var(--font); -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 b, strong { font-weight: 700; }
 /* буквы — математическим курсивом (TeX Gyre DejaVu Math), как в его PDF */
@@ -32,14 +32,14 @@ i { font-family: PMMath, DSym, var(--font); font-style: normal; line-height: 1; 
 
 /* шапка — как в боте */
 .top { padding-top: 20px; padding-bottom: 4px; }
-h1 { font-weight: 700; font-size: clamp(26px, 7vw, 34px); line-height: 1.12; margin: 4px 0 12px; }
-.back { display: inline-flex; align-items: center; gap: 3px; color: var(--brand); font-weight: 500; font-size: 15px;
+h1 { font-weight: 700; font-size: calc(clamp(26px, 7vw, 34px) * .8); line-height: 1.12; margin: 4px 0 12px; }
+.back { display: inline-flex; align-items: center; gap: 3px; color: var(--brand); font-weight: 500; font-size: calc(15px * .8);
   margin: -2px 0 6px -4px; padding: 4px 6px 4px 0; }
 .tgback .back { display: none; }
-.crumb { color: var(--brand); font-weight: 500; font-size: 14px; margin-bottom: 2px; }
+.crumb { color: var(--brand); font-weight: 500; font-size: calc(14px * .8); margin-bottom: 2px; }
 
 /* список тем: раздел — фирменная плашка, темы — список */
-.sbox { display: table; background: var(--brand); color: #fff; font-weight: 700; font-size: 17px; line-height: 1.3;
+.sbox { display: table; background: var(--brand); color: #fff; font-weight: 700; font-size: calc(17px * .8); line-height: 1.3;
   padding: 6px 11px; margin: 20px 0 10px; }
 .sbox:first-child { margin-top: 4px; }
 .list { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); }
@@ -47,11 +47,11 @@ h1 { font-weight: 700; font-size: clamp(26px, 7vw, 34px); line-height: 1.12; mar
 .list a { display: flex; align-items: center; gap: 10px; padding: 11px 14px; line-height: 1.3; }
 .list a::after { content: ""; margin-left: auto; flex: none; width: 8px; height: 8px; border-top: 2px solid #b6bdc8; border-right: 2px solid #b6bdc8; transform: rotate(45deg); }
 .list a:active { background: var(--brand-lt); }
-.list .i { flex: none; width: 24px; text-align: center; color: var(--brand); font-weight: 500; font-size: 14px; }
+.list .i { flex: none; width: 24px; text-align: center; color: var(--brand); font-weight: 500; font-size: calc(14px * .8); }
 
 /* тема */
-.stmt { background: var(--brand-bg); border: 1.2px solid var(--brand-bd); padding: 11px 14px; font-size: 16.5px; line-height: 1.45; }
-.extra { color: #3d4652; font-size: 15px; margin: 10px 2px 0; line-height: 1.45; }
+.stmt { background: var(--brand-bg); border: 1.2px solid var(--brand-bd); padding: 11px 14px; font-size: calc(16.5px * .8); line-height: 1.45; }
+.extra { color: #3d4652; font-size: calc(15px * .8); margin: 10px 2px 0; line-height: 1.45; }
 
 .fig { position: relative; margin: 12px 0 0; background: #fff; border: 1px solid var(--line); overflow: hidden; }
 .fig canvas { display: block; width: 100%; touch-action: none; -webkit-touch-callout: none; cursor: grab; user-select: none; -webkit-user-select: none; }
@@ -63,10 +63,10 @@ h1 { font-weight: 700; font-size: clamp(26px, 7vw, 34px); line-height: 1.12; mar
 .tools button.on svg { animation: spin 1.6s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .readout { position: absolute; left: 8px; top: 8px; background: rgba(255, 255, 255, .95); border: 1px solid var(--line); padding: 5px 10px;
-  font-size: 15px; line-height: 1.35; display: none; max-width: calc(100% - 104px); }
+  font-size: calc(15px * .8); line-height: 1.35; display: none; max-width: calc(100% - 104px); }
 .readout.on { display: block; }
 
-.slider { display: flex; align-items: center; gap: 12px; margin: 12px 2px 0; font-size: 15px; color: #3d4652; transition: opacity .3s; }
+.slider { display: flex; align-items: center; gap: 12px; margin: 12px 2px 0; font-size: calc(15px * .8); color: #3d4652; transition: opacity .3s; }
 .slider.off { opacity: .35; pointer-events: none; }
 .slider input { flex: 1; accent-color: var(--brand); height: 28px; }
 .sl-v { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
@@ -78,39 +78,39 @@ h1 { font-weight: 700; font-size: clamp(26px, 7vw, 34px); line-height: 1.12; mar
 .arrow:disabled { opacity: .35; cursor: default; color: var(--muted); }
 .arrow.next:not(:disabled) { background: var(--brand); color: #fff; border-color: var(--brand); }
 .dots { display: flex; gap: 5px; flex: 1; justify-content: center; flex-wrap: wrap; }
-.dots button { width: 32px; height: 32px; border: 1px solid var(--line); background: var(--card); font: 500 14px var(--font); color: var(--muted); cursor: pointer; padding: 0; }
+.dots button { width: 32px; height: 32px; border: 1px solid var(--line); background: var(--card); font: 500 calc(14px * .8) var(--font); color: var(--muted); cursor: pointer; padding: 0; }
 .dots button.done { background: var(--brand-lt); color: var(--brand); border-color: var(--brand-bd); }
 .dots button.on { background: var(--brand); color: #fff; border-color: var(--brand); }
-.say { margin-top: 10px; font-size: 16px; line-height: 1.45; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); min-height: 4.4em; }
-.say .sn { display: block; font-size: 13px; font-weight: 500; color: var(--brand); margin-bottom: 2px; }
+.say { margin-top: 10px; font-size: calc(16px * .8); line-height: 1.45; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); min-height: 4.4em; }
+.say .sn { display: block; font-size: calc(13px * .8); font-weight: 500; color: var(--brand); margin-bottom: 2px; }
 
 /* соседние темы — как внизу темы планиметрии в боте */
 .pn { display: flex; justify-content: space-between; gap: 10px; margin: 22px 0 6px; }
 .pn a { display: flex; align-items: center; gap: 6px; max-width: 48%; background: var(--card); border: 1px solid var(--line);
-  padding: 9px 12px; font-size: 14.5px; line-height: 1.25; min-width: 0; overflow-wrap: break-word; }
+  padding: 9px 12px; font-size: calc(14.5px * .8); line-height: 1.25; min-width: 0; overflow-wrap: break-word; }
 .pn a span { flex: none; color: var(--brand); font-weight: 700; }
 .pn a.nx { margin-left: auto; text-align: right; }
 .pn a:active { background: var(--brand-lt); }
 /* на телефоне соседние темы — одна под другой во всю ширину: длинные названия не рвутся */
 @media (max-width: 560px) { .pn { flex-direction: column; gap: 8px; } .pn a { max-width: none; } .pn i { display: none; } .pn a.nx { margin-left: 0; justify-content: flex-end; } }
 
-#err { white-space: pre-wrap; background: #fff0f0; color: #b42318; border: 1px solid #f5c2c0; padding: 10px 14px; font-size: 14px; }
+#err { white-space: pre-wrap; background: #fff0f0; color: #b42318; border: 1px solid #f5c2c0; padding: 10px 14px; font-size: calc(14px * .8); }
 
 /* запасная версия без JavaScript (просмотрщик iPhone): все темы подряд, шаги — картинки, листаются вбок */
-.nojs { background: var(--brand-bg); border: 1.2px solid var(--brand-bd); padding: 12px 16px; margin: 4px 0 14px; font-size: 15.5px; }
+.nojs { background: var(--brand-bg); border: 1.2px solid var(--brand-bd); padding: 12px 16px; margin: 4px 0 14px; font-size: calc(15.5px * .8); }
 .nojs a { color: var(--brand); font-weight: 500; word-break: break-all; }
 #static .card { margin: 34px 0 0; }
-#static .card h2 { font-weight: 700; font-size: 22px; line-height: 1.2; margin: 2px 0 10px; }
-.swipe { margin: 12px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+#static .card h2 { font-weight: 700; font-size: calc(22px * .8); line-height: 1.2; margin: 2px 0 10px; }
+.swipe { margin: 12px 0 0; font-size: calc(13px * .8); color: var(--muted); text-align: center; }
 .slides { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 8px 0 0; padding: 0 0 6px; }
 .slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
 .slide .pic { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); }
-.slide figcaption { margin-top: 10px; font-size: 16px; line-height: 1.45; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); }
-.slide .sn { display: block; font-size: 13px; font-weight: 500; color: var(--brand); margin-bottom: 2px; }
+.slide figcaption { margin-top: 10px; font-size: calc(16px * .8); line-height: 1.45; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); }
+.slide .sn { display: block; font-size: calc(13px * .8); font-weight: 500; color: var(--brand); margin-bottom: 2px; }
 
 @media (max-width: 480px) {
   .wrap { padding: 0 10px 50px; }
-  .stmt { font-size: 16px; }
+  .stmt { font-size: calc(16px * .8); }
   .dots button { width: 30px; height: 30px; }
 }
 
